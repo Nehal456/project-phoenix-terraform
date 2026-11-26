@@ -28,7 +28,7 @@ provider "helm" {
 }
 
 resource "helm_release" "flask_app" {
-  name       = "devops-app"
-  chart      = "./helm-chart"
-  namespace  = "default"
+  name      = "devops-app"
+  chart     = "./helm-chart"
+  namespace = "default"
 }
