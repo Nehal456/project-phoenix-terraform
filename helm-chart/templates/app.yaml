@@ -23,6 +23,11 @@ spec:
           value: "db-service"
         ports:
         - containerPort: 5000
+        resources:
+          requests:
+            cpu: "100m"
+          limits:
+            cpu: "200m"
 ---
 apiVersion: v1
 kind: Service
