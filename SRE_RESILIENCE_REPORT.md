@@ -49,3 +49,6 @@ Result: Deployed the HPA with a minimum of 2 and maximum of 10 replicas, targeti
 *   **Result:** 
     *   **Zero Downtime:** The application processed 5,126 requests with a **0.00% failure rate**. 
     *   **FinOps:** After the load test concluded, the CPU utilization dropped back to baseline. The HPA entered its 5-minute cooldown period and successfully scaled the deployment back down to the minimum of 2 replicas, ensuring we only pay for compute when it is actually needed.
+
+Policy as Code (Kyverno):
+Implemented Kyverno as an admission controller to enforce Kubernetes best practices. Created a ValidatingPolicy using CEL (Common Expression Language) to reject any Deployment using the :latest image tag. Tested the policy by attempting a kubectl set image command with the :latest tag, which was successfully intercepted and blocked by the Kyverno webhook. This demonstrates a "Shift-Left Security" approach, automating guardrails directly into the cluster API.

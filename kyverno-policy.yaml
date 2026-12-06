@@ -1,26 +1,15 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1alpha1
+kind: ValidatingPolicy
 metadata:
   name: disallow-latest-tag
-  annotations:
-    policies.kyverno.io/title: Disallow Latest Tag
-    policies.kyverno.io/category: Best Practices
-    policies.kyverno.io/severity: medium
 spec:
-  validationFailureAction: Enforce
-  background: true
-  rules:
-  - name: require-image-tag
-    match:
-      any:
-      - resources:
-          kinds:
-          - Deployment
-    validate:
-      message: "Using a ':latest' tag is forbidden. You must specify a version tag (e.g., :v1.0.0)."
-      pattern:
-        spec:
-          template:
-            spec:
-              containers:
-              - image: "!*:latest"
+  validationActions: [Deny]
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["apps"]
+      apiVersions: ["v1"]
+      operations: ["*"]
+      resources: ["deployments"]
+  validations:
+  - expression: "object.spec.template.spec.containers.all(container, !container.image.endsWith(':latest'))"
+    message: "Using a ':latest' tag is forbidden. You must specify a version tag (e.g., :v1.0.0)."

@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: devops-app
-        image: ghcr.io/nehal456/real-devops-project:latest
+        image: ghcr.io/nehal456/real-devops-project:v1.0.0
         env:
         - name: DB_HOST
           value: "db-service"
