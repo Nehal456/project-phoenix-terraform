@@ -7,12 +7,10 @@ spec:
   selector:
     matchLabels:
       app: devops-app
-        test-kyverno: "trigger"
   template:
     metadata:
       labels:
         app: devops-app
-        test-kyverno: "trigger"
       annotations:
         prometheus.io/scrape: "true"
         prometheus.io/port: "5000"
@@ -38,7 +36,6 @@ metadata:
 spec:
   selector:
     app: devops-app
-        test-kyverno: "trigger"
   type: NodePort
   ports:
     - port: 5000
