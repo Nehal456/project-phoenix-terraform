@@ -52,3 +52,12 @@ Result: Deployed the HPA with a minimum of 2 and maximum of 10 replicas, targeti
 
 Policy as Code (Kyverno):
 Implemented Kyverno as an admission controller to enforce Kubernetes best practices. Created a ValidatingPolicy using CEL (Common Expression Language) to reject any Deployment using the :latest image tag. Tested the policy by attempting a kubectl set image command with the :latest tag, which was successfully intercepted and blocked by the Kyverno webhook. This demonstrates a "Shift-Left Security" approach, automating guardrails directly into the cluster API.
+
+### SLO & Error Budget Dashboard (Grafana)
+*   **Objective:** Monitor user-centric reliability (SLOs) rather than just infrastructure metrics.
+*   **Implementation:** Built a Grafana Stat panel using PromQL: `sum(flask_http_request_total{status="200"}) / sum(flask_http_request_total)`. 
+*   **Configuration:** Set the threshold to turn Red if the success rate drops below 99%, and Green if it is above 99%.
+*   **Validation:** 
+    1. Initially, the panel showed Red (66.7%) due to 404 errors burning the Error Budget.
+    2. Generated 20 successful requests, which healed the Error Budget and turned the panel Green.
+    3. Simulated a production outage by scaling the PostgreSQL database to 0. The panel correctly detected the HTTP 500 errors, plummeted below 99%, and turned Red, proving the alerting mechanism works.

@@ -21,6 +21,11 @@ spec:
         env:
         - name: DB_HOST
           value: "db-service"
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: flask-db-secret
+              key: DB_PASSWORD
         ports:
         - containerPort: 5000
         resources:

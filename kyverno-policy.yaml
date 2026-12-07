@@ -1,7 +1,7 @@
 apiVersion: policies.kyverno.io/v1alpha1
 kind: ValidatingPolicy
 metadata:
-  name: disallow-latest-tag
+  name: require-image-tag
 spec:
   validationActions: [Deny]
   matchConstraints:
@@ -11,5 +11,6 @@ spec:
       operations: ["*"]
       resources: ["deployments"]
   validations:
-  - expression: "object.spec.template.spec.containers.all(container, !container.image.endsWith(':latest'))"
-    message: "Using a ':latest' tag is forbidden. You must specify a version tag (e.g., :v1.0.0)."
+  # This forces the image to contain a tag (:) or a digest (@) and explicitly blocks ':latest'
+  - expression: "object.spec.template.spec.containers.all(container, container.image.matches('^[^:]+:[^:]+$') && !container.image.endsWith(':latest'))"
+    message: "Using a ':latest' tag or no tag at all is forbidden. You must specify an explicit version tag (e.g., :v1.0.0) or a digest."
