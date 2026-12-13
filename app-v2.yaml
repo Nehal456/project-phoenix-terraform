@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-app-v2
+  labels:
+    app: devops-app
+    version: v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-app
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: devops-app
+        version: v2
+    spec:
+      containers:
+      - name: devops-app
+        image: ghcr.io/nehal456/real-devops-project:v1.0.0
+        env:
+        - name: DB_HOST
+          value: "db-service"
+        ports:
+        - containerPort: 5000
