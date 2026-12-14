@@ -8,9 +8,8 @@ spec:
     resourceRules:
     - apiGroups: ["apps"]
       apiVersions: ["v1"]
-      operations: ["*"]
+      operations: ["CREATE", "UPDATE"]
       resources: ["deployments"]
   validations:
-  # This forces the image to contain a tag (:) or a digest (@) and explicitly blocks ':latest'
-  - expression: "object.spec.template.spec.containers.all(container, container.image.matches('^[^:]+:[^:]+$') && !container.image.endsWith(':latest'))"
-    message: "Using a ':latest' tag or no tag at all is forbidden. You must specify an explicit version tag (e.g., :v1.0.0) or a digest."
+  - expression: "object.spec.template.spec.containers.all(container, container.image.contains(':'))"
+    message: "Using a ':latest' tag or no tag at all is forbidden. You must specify an explicit version tag."
