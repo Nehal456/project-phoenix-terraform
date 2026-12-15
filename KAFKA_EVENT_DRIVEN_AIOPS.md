@@ -45,3 +45,21 @@ Kafka is configured with two listeners because pods and WSL host live in differe
 - Decoupling = resilience: if Gemini is down, events stay queued in Kafka for 7 days; consumer catches up later.
 - Flush is essential in request-scoped producer code, otherwise messages may sit in buffer and be dropped.
 - Dual listeners allow both Kubernetes pods and host-side tools to use the same broker, similar to EKS internal/external ALBs.
+
+## Final Verification (End-to-End Proof)
+
+Producer (Flask pod) log excerpt:
+  ✅ Sent event to Kafka!
+  ⚠️ Redis is down (Error -5 ...). Falling back to Database.
+  127.0.0.1 - - "GET / HTTP/1.1" 200 -
+
+Consumer (WSL host) log excerpt:
+  👂 Listening for events on Kafka topic 'app-logs'...
+  📥 Received Event: {'event': 'API_HIT', 'endpoint': '/', 'status': 'success'}
+  🧠 Sending Kafka event to Gemini for RCA...
+  🤖 AI ANALYSIS: A standard health check or root endpoint request succeeded, indicating nominal service availability.
+
+Conclusion: Full event-driven pipeline verified end-to-end
+(Flask producer -> Kafka broker -> WSL consumer -> Gemini RCA).
+Producer and consumer use different Kafka listeners because they live in different networks
+(Kubernetes pod vs WSL host), proving the dual-listener configuration is required.
